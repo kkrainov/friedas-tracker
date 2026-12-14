@@ -1,6 +1,7 @@
 import pandas as pd
 import requests
 import os
+from io import StringIO
 
 URL = "https://friedas-berlin.de/de/wohnungsfinder/?etage=1,2,3,4,5&zimmer=2,3,4"
 CSV_FILE = "friedas_data.csv"
@@ -22,7 +23,7 @@ def get_data():
     response = requests.get(URL, headers=headers)
     response.raise_for_status()
     
-    dfs = pd.read_html(response.text)
+    dfs = pd.read_html(StringIO(response.text))
     if not dfs:
         raise ValueError("No tables found")
     
